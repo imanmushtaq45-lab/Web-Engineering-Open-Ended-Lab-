@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Status | Community Connect</title>
+    <style>
+        :root {
+            --primary: #0d9488;
+            --bg-start: #aaf198;
+            --bg-end: #e9ac57;
+            --text-main: #1e293b;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%); 
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0;
+        }
+
+        .track-card { 
+            background: #ffffff; padding: 50px 40px; border-radius: 24px; 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); 
+            width: 100%; max-width: 420px; text-align: center; 
+        }
+
+        input { 
+            width: 100%; padding: 16px; margin-bottom: 20px;
+            background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; 
+            box-sizing: border-box; 
+        }
+
+        button { 
+            background: var(--primary); color: white; border: none; 
+            padding: 16px; border-radius: 12px; cursor: pointer; 
+            width: 100%; font-weight: bold; font-size: 16px;
+        }
+        
+        .footer-link { display: block; margin-top: 20px; color: #94a3b8; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="track-card">
+        <h2>Track Complaint</h2>
+        <p>Enter your unique ID to see the latest progress.</p>
+        
+        <form action="/track" method="POST">
+            <div class="input-group">
+                <input type="number" name="id" placeholder="Complaint ID (e.g., 101)" required>
+            </div>
+            <button type="submit">Check Status</button>
+        </form>
+
+        <a href="/" class="footer-link">← Need to file a new complaint?</a>
+    </div>
+</body>
+</html>

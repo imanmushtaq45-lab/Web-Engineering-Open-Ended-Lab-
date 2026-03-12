@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Water Supply Complaint System</title>
+    <style>
+        /* Custom Styling matching your teal theme */
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #18a2b8; /* Teal background from your snippet */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        } 
+
+        .container { 
+            width: 90%; 
+            max-width: 500px; 
+            background: #fff; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: left; /* Changed to left for better form readability */
+        } 
+
+        h2 {
+            color: #18a2b8;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .field-group { margin-bottom: 20px; }
+
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: bold; 
+            color: #333; 
+        }
+
+        input, textarea { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 5px 0; 
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Ensures padding doesn't break width */
+        } 
+
+        button { 
+            width: 100%;
+            padding: 15px; 
+            background-color: #18a2b8; 
+            color: #fff; 
+            border: none; 
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer; 
+            transition: background 0.3s;
+        } 
+
+        button:hover {
+            background-color: #138496;
+        }
+
+        .error-msg {
+            color: #dc3545;
+            font-size: 13px;
+            display: none;
+            margin-top: 5px;
+        }
+
+        .invalid { border-color: #dc3545; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Submit Complaint</h2>
+    <form id="complaintForm" action="/submit" method="POST" novalidate>
+        
+        <div class="field-group">
+            <label>Full Name</label>
+            <input type="text" name="name" id="name">
+            <div class="error-msg" id="nameError">Full name is required.</div>
+        </div>
+
+        <div class="field-group">
+            <label>Phone Number</label>
+            <input type="text" name="phone" id="phone">
+            <div class="error-msg" id="phoneError">Please enter a valid phone number.</div>
+        </div>
+
+        <div class="field-group">
+            <label>Email</label>
+            <input type="email" name="email" id="email">
+            <div class="error-msg" id="emailError">Please enter a valid email address (e.g., name@gmail.com).</div>
+        </div>
+
+        <div class="field-group">
+            <label>Area / Location</label>
+            <input type="text" name="area" id="area">
+            <div class="error-msg" id="areaError">Please specify your location.</div>
+        </div>
+
+        <div class="field-group">
+            <label>Description</label>
+            <textarea name="description" id="description" rows="4"></textarea>
+            <div class="error-msg" id="descError">Description is required.</div>
+        </div>
+
+        <button type="submit">Submit Complaint</button>
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById('complaintForm');
+
+    form.addEventListener('submit', function(e) {
+        let isValid = true;
+
+        // 1. Name Validation
+        const name = document.getElementById('name');
+        if (name.value.trim() === "") {
+            showError(name, 'nameError');
+            isValid = false;
+        } else { hideError(name, 'nameError'); }
+
+        // 2. Phone Validation (Allowing any length, just checking if not empty)
+        const phone = document.getElementById('phone');
+        if (phone.value.trim() === "") {
+            showError(phone, 'phoneError');
+            isValid = false;
+        } else { hideError(phone, 'phoneError'); }
+
+        // 3. Email Regex Validation
+        const email = document.getElementById('email');
+        const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        if (!emailPattern.test(email.value)) {
+            showError(email, 'emailError');
+            isValid = false;
+        } else { hideError(email, 'emailError'); }
+
+        // 4. Area Validation
+        const area = document.getElementById('area');
+        if (area.value.trim() === "") {
+            showError(area, 'areaError');
+            isValid = false;
+        } else { hideError(area, 'areaError'); }
+
+        // 5. Description Validation (No character limit check)
+        const desc = document.getElementById('description');
+        if (desc.value.trim() === "") {
+            showError(desc, 'descError');
+            isValid = false;
+        } else { hideError(desc, 'descError'); }
+
+        if (!isValid) {
+            e.preventDefault(); // Stop submission if validation fails
+        }
+    });
+
+    function showError(input, errorId) {
+        input.classList.add('invalid');
+        document.getElementById(errorId).style.display = 'block';
+    }
+
+    function hideError(input, errorId) {
+        input.classList.remove('invalid');
+        document.getElementById(errorId).style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
